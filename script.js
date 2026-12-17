@@ -25,11 +25,12 @@ const config = {
         textAlign: "center",
         zIndex: "9999",
         opacity: "0",
-        transition: `opacity ${config.fadeOutDuration}ms ease, transform ${config.fadeOutDuration}ms ease`,
         animation: "glowPulse 2.5s infinite alternate",
         pointerEvents: "none"
     }
 };
+// Set after the literal: an object can't read its own fields while being built.
+config.styles.transition = `opacity ${config.fadeOutDuration}ms ease, transform ${config.fadeOutDuration}ms ease`;
 
 // Inject CSS for glowPulse animation
 const injectStyles = () => {
